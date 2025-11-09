@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrumGroup Hile - Coming Soon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-glow: rgba(255, 255, 255, 0.8);
+            --secondary-glow: rgba(255, 255, 255, 0.5);
+            --accent-color: #7289da;
+            --danger-color: #ff4d4d;
+            --success-color: #4dff88;
+            --cheat-color: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                linear-gradient(135deg, rgba(20, 20, 30, 0.9) 0%, rgba(10, 10, 15, 0.9) 100%);
+            overflow-x: hidden;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.5);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px var(--primary-glow),
+                0 0 20px var(--secondary-glow),
+                0 0 30px rgba(255, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+
+        .restart-notice {
+            background: linear-gradient(145deg, rgba(255, 170, 0, 0.2), rgba(255, 140, 0, 0.1));
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto 30px;
+            max-width: 500px;
+            color: #ffcc00;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.2);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px var(--primary-glow),
+                    0 0 20px var(--secondary-glow),
+                    0 0 30px rgba(255, 255, 255, 0.3);
+            }
+            to {
+                text-shadow: 
+                    0 0 15px var(--primary-glow),
+                    0 0 25px var(--secondary-glow),
+                    0 0 35px rgba(255, 255, 255, 0.4),
+                    0 0 45px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #cccccc;
+            line-height: 1.6;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cheat-container {
+            background: linear-gradient(145deg, rgba(25, 25, 35, 0.9), rgba(15, 15, 25, 0.9));
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cheat-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cheat-color), transparent);
+        }
+
+        .cheat-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--cheat-color);
+            text-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cheat-info {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .cheat-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .cheat-status {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 170, 0, 0.2);
+            border: 1px solid rgba(255, 170, 0, 0.4);
+            border-radius: 20px;
+            color: var(--cheat-color);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(255, 170, 0, 0.5);
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 170, 0, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 170, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 170, 0, 0);
+            }
+        }
+
+        .features-list {
+            text-align: left;
+            list-style-type: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 10px;
+            color: var(--success-color);
+            text-shadow: 0 0 5px rgba(77, 255, 136, 0.7);
+            font-weight: bold;
+        }
+
+        .why-free-container {
+            background: linear-gradient(145deg, rgba(25, 25, 35, 0.9), rgba(15, 15, 25, 0.9));
+            border: 1px solid rgba(77, 255, 136, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-free-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--success-color), transparent);
+        }
+
+        .why-free-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--success-color);
+            text-shadow: 0 0 10px rgba(77, 255, 136, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .reasons-list {
+            text-align: left;
+            list-style-type: none;
+        }
+
+        .reasons-list li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .reasons-list li:before {
+            content: "•";
+            position: absolute;
+            left: 15px;
+            color: var(--success-color);
+            text-shadow: 0 0 8px rgba(77, 255, 136, 0.7);
+            font-size: 1.5rem;
+        }
+
+        .waitlist-form {
+            background: linear-gradient(145deg, rgba(25, 25, 35, 0.9), rgba(15, 15, 25, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waitlist-form::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: #e0e0e0;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 1;
+        }
+
+        .input-with-icon input, .input-with-icon textarea {
+            padding-left: 45px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            background: rgba(25, 25, 40, 0.8);
+        }
+
+        .word-count {
+            font-size: 0.85rem;
+            color: #aaaaaa;
+            margin-top: 8px;
+            text-align: right;
+            transition: color 0.3s;
+        }
+
+        .word-count.warning {
+            color: var(--danger-color);
+        }
+
+        .word-count.success {
+            color: var(--success-color);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.8), rgba(200, 130, 0, 0.8));
+            color: #000;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 200, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 170, 0, 0.3);
+        }
+
+        .submit-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 185, 0, 0.9), rgba(210, 140, 0, 0.9));
+            box-shadow: 0 8px 20px rgba(255, 170, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: rgba(100, 100, 100, 0.5);
+            color: #666666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn:disabled::before {
+            display: none;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .free-notice {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(30, 80, 50, 0.3), rgba(20, 60, 40, 0.2));
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: var(--success-color);
+            border: 1px solid rgba(77, 255, 136, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+        }
+
+        .free-notice::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--success-color), transparent);
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #777777;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .cheat-container, .waitlist-form, .why-free-container {
+                padding: 25px;
+            }
+            
+            .content-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .cheat-container, .waitlist-form, .why-free-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <div class="logo-container">
+            <h1 class="logo">FrumGroup Hile</h1>
+        </div>
+        
+        <div class="restart-notice">
+            <i class="fas fa-sync-alt"></i> FrumGroup Yeniden Başlıyor!
+        </div>
+        
+        <p class="tagline">Basit ve etkili çözümler - Herkes için erişilebilir hileler</p>
+        
+        <div class="content-grid">
+            <div class="cheat-container">
+                <h2 class="cheat-title">
+                    <i class="fas fa-gamepad"></i>
+                    Valorant Temel Yardımcı
+                </h2>
+                <div class="cheat-info">
+                    <p>Valorant için geliştirilmiş basit ve kullanışlı yardımcı araç. Profesyonel kullanım için değil, eğlence amaçlıdır.</p>
+                    
+                    <div class="cheat-status">YAKINDA</div>
+                    
+                    <p><strong>Önemli Not:</strong> Bu bir premium/private cheat değildir. Basit ve temel özellikler sunan standart bir yardımcı araçtır.</p>
+                </div>
+                
+                <ul class="features-list">
+                    <li>Basit aim-assist (sınırlı hassasiyet)</li>
+                    <li>Temel ESP (sadece kutu görünümü)</li>
+                    <li>Radar okuma (sınırlı mesafe)</li>
+                    <li>Manuel güncelleme gerekli</li>
+                    <li>Topluluk desteği</li>
+                    <li>Ban riski düşük ama sıfır değil</li>
+                </ul>
+            </div>
+            
+            <div class="waitlist-form">
+                <h2 class="form-title">
+                    <i class="fas fa-bell"></i>
+                    Haber Listesi
+                </h2>
+                <form id="waitlistForm">
+                    <div class="form-group">
+                        <label for="name" class="required">Adınız Soyadınız</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="required">E-posta Adresiniz</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="discord" class="required">Discord Kullanıcı Adınız</label>
+                        <div class="input-with-icon">
+                            <i class="fab fa-discord"></i>
+                            <input type="text" id="discord" name="discord" placeholder="KullanıcıAdı#1234" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="purpose" class="required">Neden Katılmak İstiyorsunuz?</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-pen"></i>
+                            <textarea id="purpose" name="purpose" rows="4" placeholder="Haber listesine katılma nedeninizi açıklayın (en az 3 kelime)..." required></textarea>
+                        </div>
+                        <div id="wordCount" class="word-count warning">0/3 kelime</div>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                        <i class="fas fa-rocket"></i> Haber Listesine Katıl
+                    </button>
+                </form>
+                <p class="note">Haber listesine katılarak çıktığında ilk haberdar olanlardan olacaksınız.</p>
+            </div>
+        </div>
+        
+        <div class="why-free-container">
+            <h2 class="why-free-title">
+                <i class="fas fa-question-circle"></i>
+                Neden Ücretsiz? Neden Olmasın!
+            </h2>
+            <ul class="reasons-list">
+                <li><strong>Topluluk Ruhu:</strong> FrumGroup olarak amacımız para kazanmak değil, kaliteli bir topluluk oluşturmaktır.</li>
+                <li><strong>Eğitim Amaçlı:</strong> Bu araçlar öncelikle oyun mekaniklerini öğrenmek isteyenler için geliştirilmiştir.</li>
+                <li><strong>Deneyim Paylaşımı:</strong> Geliştirdiğimiz basit çözümleri ücretsiz paylaşarak herkesin faydalanmasını istiyoruz.</li>
+                <li><strong>Premium Değil:</strong> Sunduğumuz çözümler premium/private cheat'lerle kıyaslanamaz, basit yardımcı araçlardır.</li>
+                <li><strong>Gönüllü Çalışma:</strong> Tüm geliştirme süreci gönüllü üyeler tarafından yürütülmektedir.</li>
+                <li><strong>Gelecek Planları:</strong> Ücretsiz modelimizle daha geniş bir kitleye ulaşmayı hedefliyoruz.</li>
+            </ul>
+        </div>
+        
+        <div class="free-notice">
+            <i class="fas fa-gift"></i> TÜM HİLELER TAMAMEN ÜCRETSİZ! - FrumGroup Topluluğu İçin Özel
+        </div>
+        
+        <div class="footer">
+            <p>FrumGroup Hile &copy; 2023 - Tüm hakları saklıdır. Sadece eğitim amaçlıdır.</p>
+        </div>
+    </div>
+
+    <script>
+        // Floating elements oluştur
+        const floatingContainer = document.getElementById('floatingElements');
+        for (let i = 0; i < 20; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.animationDelay = `${Math.random() * 15}s`;
+            element.style.animationDuration = `${15 + Math.random() * 10}s`;
+            floatingContainer.appendChild(element);
+        }
+
+        const purposeTextarea = document.getElementById('purpose');
+        const wordCountDisplay = document.getElementById('wordCount');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Kelime sayısını kontrol etme
+        purposeTextarea.addEventListener('input', function() {
+            const text = this.value.trim();
+            const wordCount = text === '' ? 0 : text.split(/\s+/).length;
+            
+            wordCountDisplay.textContent = `${wordCount}/3 kelime`;
+            
+            if (wordCount < 3) {
+                wordCountDisplay.className = 'word-count warning';
+            } else {
+                wordCountDisplay.className = 'word-count success';
+            }
+            
+            checkFormValidity();
+        });
+        
+        // Diğer alanların değişimini de dinle
+        document.getElementById('name').addEventListener('input', checkFormValidity);
+        document.getElementById('email').addEventListener('input', checkFormValidity);
+        document.getElementById('discord').addEventListener('input', checkFormValidity);
+        
+        function checkFormValidity() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const discord = document.getElementById('discord').value.trim();
+            const purpose = document.getElementById('purpose').value.trim();
+            const wordCount = purpose === '' ? 0 : purpose.split(/\s+/).length;
+            
+            submitBtn.disabled = !(name && email && discord && wordCount >= 3);
+        }
+        
+        // Form gönderimi
+        document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const discord = document.getElementById('discord').value;
+            const purpose = document.getElementById('purpose').value;
+            
+            // Yükleme efekti
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+            submitBtn.disabled = true;
+            
+            // Simüle edilmiş API isteği
+            setTimeout(() => {
+                // Başarılı gönderim efekti
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Başarıyla Gönderildi!';
+                submitBtn.style.background = 'linear-gradient(135deg, rgba(30, 80, 50, 0.9), rgba(20, 60, 40, 0.9))';
+                submitBtn.style.color = 'white';
+                
+                setTimeout(() => {
+                    alert(`Teşekkürler ${name}! Haber listesine başarıyla kaydoldunuz. Valorant Temel Yardımcı çıktığında ilk siz haberdar olacaksınız!`);
+                    
+                    // Formu sıfırla
+                    document.getElementById('waitlistForm').reset();
+                    wordCountDisplay.textContent = "0/3 kelime";
+                    wordCountDisplay.className = 'word-count warning';
+                    submitBtn.innerHTML = '<i class="fas fa-rocket"></i> Haber Listesine Katıl';
+                    submitBtn.style.background = '';
+                    submitBtn.style.color = '#000';
+                    submitBtn.disabled = true;
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
